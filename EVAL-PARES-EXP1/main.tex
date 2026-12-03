@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[a4paper,top=1.8cm,bottom=1.8cm,left=2.0cm,right=2.0cm,headsep=0.5cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\arraystretch}{1.08}
+\graphicspath{{figuras/}}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\definecolor{cabecera}{RGB}{220,232,222}
+\setlist{itemsep=2pt,topsep=3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\fancyhead[L]{\small Evaluación de pares -- Exposición ISR-401}
+\fancyhead[R]{\small Vélez Vinces Jostin Gustavo (CNRV)}
+\fancyfoot[C]{\small \thepage}
+
+% Sección 1: identificación. #1 equipo evaluado, #2 tema
+\newcommand{\identificacion}[2]{%
+\subsection*{1. Identificación}
+\begin{tabular}{|L{3.9cm}|L{12.0cm}|}
+\hline
+\rowcolor{cabecera}\textbf{Campo} & \textbf{Detalle}\\ \hline
+Evaluador & Vélez Vinces Jostin Gustavo\\ \hline
+Equipo del evaluador & CNRV\\ \hline
+Equipo evaluado & #1\\ \hline
+Tema de la exposición & #2\\ \hline
+Actividad & GA-SUM-02 (EXP-1)\\ \hline
+Fecha & 2 de diciembre de 2026\\ \hline
+\end{tabular}}
+
+% Sección 2: registro de indicadores
+\newenvironment{registro}{%
+\subsection*{2. Registro de indicadores observados}
+\begin{tabular}{|C{0.7cm}|L{2.9cm}|C{0.9cm}|C{1.0cm}|L{9.3cm}|}
+\hline
+\rowcolor{cabecera}\textbf{D} & \textbf{Criterio} & \textbf{Peso} & \textbf{Nivel} & \textbf{Evidencia concreta observada}\\ \hline}{\end{tabular}}
+\newcommand{\fila}[5]{#1 & #2 & #3 & #4 & #5\\ \hline}
+
+\begin{document}
+
+% ------------------------------------------------------------------
+% Carátula
+% ------------------------------------------------------------------
+\begin{titlepage}
+	\centering
+	\begin{minipage}[c]{0.22\textwidth}\centering
+		\includegraphics[height=3.4cm]{logo-uteq.png}
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.52\textwidth}\centering
+		{\large\bfseries UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\[6pt]
+		Facultad de Ciencias de la Computación\\
+		Carrera de Software
+	\end{minipage}\hfill
+	\begin{minipage}[c]{0.22\textwidth}\centering
+		\includegraphics[height=3.4cm]{logo-fcc.png}
+	\end{minipage}
+
+	\vspace*{\fill}
+	{\large Asignatura: Ingeniería de Requerimientos (ISR-401)}\\[18pt]
+	{\LARGE\bfseries Informe de evaluación de pares\\[6pt] Exposición EXP-1 (GA-SUM-02)}\\[14pt]
+	{\large Equipos evaluados: APS, CMR y GR}
+	\vspace*{\fill}
+
+	\begin{tabular}{|L{1.8cm}|L{6.4cm}|C{1.8cm}|}
+	\hline
+	\rowcolor{cabecera}\textbf{Equipo} & \textbf{Herramientas} & \textbf{Nota sugerida}\\ \hline
+	APS & Visual Paradigm y Figma Make & 9,5\\ \hline
+	CMR & Claude y Taiga & 9,5\\ \hline
+	GR & ReqView y Gemini & 9,4\\ \hline
+	\end{tabular}
+	\vspace*{\fill}
+
+	{\large Evaluador: Vélez Vinces Jostin Gustavo}\\[8pt]
+	Equipo del evaluador: CNRV\\[8pt]
+	Cuarto nivel $\cdot$ Paralelo B\\[8pt]
+	Docente: Ing. Gleiston Cicerón Guerrero Ulloa, PhD\\[8pt]
+	Período académico 2026--2027 SPA
+	\vspace*{\fill}
+
+	Quevedo, 2 de diciembre de 2026
+\end{titlepage}
+
+% ==================================================================
+\section*{Informe 1: equipo APS}
+% ==================================================================
+\identificacion{APS: Danela Arteaga, Luis Paca y Roselyn Sánchez}{Técnicas de elicitación y herramientas automatizadas de apoyo a la IR (Visual Paradigm + Figma Make), aplicadas a su PFC: Sistema de Gestión de Restaurante con IA}
+
+\begin{registro}
+\fila{D1}{Cumplimiento de la guía}{10}{4}{Presentaron las dos técnicas (entrevistas y prototipado), las dos herramientas, la comparación, la recomendación para su PFC y la demostración en vivo.}
+\fila{D2}{Fundamentación conceptual}{20}{4}{Nombraron bien más de tres conceptos de IR: conocimiento explícito y tácito, prototipo desechable y evolutivo, horizontal y vertical, trazabilidad, y que un error de requisitos cuesta más cuanto más tarde se detecta.}
+\fila{D3}{Desarrollo técnico}{15}{4}{Visual Paradigm frente a Figma Make con siete criterios: fase de la IR, resultado, IA, trazabilidad, curva de aprendizaje, costo y riesgo. La tabla mostraba sus fuentes.}
+\fila{D4}{Análisis y recomendación}{20}{4}{Recomendaron entrevistar al administrador del restaurante y validar con prototipos. Limitación declarada: la IA acelera, pero el requisito se valida con usuarios reales.}
+\fila{D5}{Comunicación oral y visual}{25}{4}{Unos 13 minutos, dentro del rango de 10 a 14 minutos. No leyeron las diapositivas, los tres rotaron en la demo (Danela, Roselyn y Luis) y respondieron las preguntas del docente.}
+\fila{D6}{Fuentes y créditos}{10}{2}{Solo la tabla de comparación tenía fuentes; no hubo diapositiva final de referencias, así que varias fuentes quedaron sin mostrar.}
+\end{registro}
+
+\subsection*{3. Nota calculada}
+Nota sugerida $= \dfrac{10\cdot4 + 20\cdot4 + 15\cdot4 + 20\cdot4 + 25\cdot4 + 10\cdot2}{4}\times\dfrac{10}{100} = \dfrac{380}{4}\times 0{,}1 =$ \textbf{9,5/10}
+
+\subsection*{4. Retroalimentación al equipo expositor}
+\begin{itemize}
+\item \textbf{Punto fuerte:} la demo fue un ciclo conectado de la entrevista al prototipo v2, y el prototipo hizo aparecer RF-05 (alergias del cliente), que la entrevista no había dado.
+\item \textbf{Aspecto a mejorar:} poner una diapositiva final con las referencias en IEEE, incluidas las que ya mostraban en la tabla de comparación.
+\end{itemize}
+
+% ==================================================================
+\clearpage
+\section*{Informe 2: equipo CMR}
+% ==================================================================
+\identificacion{CMR: Robinson Jeanpierre, Mell Chavarría y Allan Jeremy Mendoza Palma}{Técnicas de elicitación y herramientas de apoyo a la IR (Claude + Taiga), aplicadas a su PFC: Sistema de Gestión de Microcréditos (SGMC) de la Caja de Ahorros 7 Colinas, Guaranda}
+
+\begin{registro}
+\fila{D1}{Cumplimiento de la guía}{10}{4}{Entrevista y observación como técnicas, Claude y Taiga como herramientas, tabla comparativa, recomendación para el SGMC y demostración en vivo con un artefacto anonimizado.}
+\fila{D2}{Fundamentación conceptual}{20}{4}{Relacionaron la entrevista con el conocimiento explícito y la observación con el tácito; usaron bien EARS, MoSCoW, consentimiento informado y trazabilidad. Separaron técnica de herramienta: Taiga no elicita ni modela.}
+\fila{D3}{Desarrollo técnico}{15}{4}{Claude frente a Taiga con cinco criterios (actividad de IR, madurez, costo, curva de aprendizaje y tratamiento de datos); la tabla tenía fuentes.}
+\fila{D4}{Análisis y recomendación}{20}{4}{Tres razones del SGMC: seis etapas del proceso, diez partes interesadas y un cronograma corto. Tres riesgos con su mitigación: alucinaciones, datos personales y falta de reproducibilidad.}
+\fila{D5}{Comunicación oral y visual}{25}{4}{Unos 13 minutos, dentro del rango de 10 a 14 minutos. Sin leer; cada uno explicó con ejemplos del SGMC y los tres participaron en la práctica y respondieron al docente.}
+\fila{D6}{Fuentes y créditos}{10}{2}{Mencionaron a Cheng et al.\ y a Quattrocchi et al.\ (2025) y la tabla tenía fuentes, pero faltó la diapositiva de referencias al final.}
+\end{registro}
+
+\subsection*{3. Nota calculada}
+Nota sugerida $= \dfrac{10\cdot4 + 20\cdot4 + 15\cdot4 + 20\cdot4 + 25\cdot4 + 10\cdot2}{4}\times\dfrac{10}{100} = \dfrac{380}{4}\times 0{,}1 =$ \textbf{9,5/10}
+
+\subsection*{4. Retroalimentación al equipo expositor}
+\begin{itemize}
+\item \textbf{Punto fuerte:} cada riesgo de usar Claude vino con una medida concreta: citar la fuente de cada requisito, usar solo archivos anonimizados y guardar instrucción, salida y versión del modelo.
+\item \textbf{Aspecto a mejorar:} cerrar con una diapositiva de referencias en IEEE donde aparezcan Cheng et al.\ y Quattrocchi et al., que solo se nombraron de palabra.
+\end{itemize}
+
+% ==================================================================
+\clearpage
+\section*{Informe 3: equipo GR (grupo 4)}
+% ==================================================================
+\identificacion{GR: José Ignacio Gilces Carranza y Jonathan Javier Rivera Suárez}{Técnicas de elicitación y herramientas automatizadas de apoyo a la IR (ReqView + Gemini), aplicadas a su PFC: Sistema PVIA}
+
+\begin{registro}
+\fila{D1}{Cumplimiento de la guía}{10}{4}{Entrevista semiestructurada y observación directa (\emph{shadowing}), ReqView y Gemini, comparación, recomendación para PVIA y demo en vivo con un acta anonimizada.}
+\fila{D2}{Fundamentación conceptual}{20}{4}{Se basaron en la ISO/IEC/IEEE 29148 y el IREB; separaron la especificación en StRS y SRS y mostraron un requisito medible (RNF-01: respuesta de 2,0 s en el percentil 95).}
+\fila{D3}{Desarrollo técnico}{15}{4}{Cinco criterios: fase de la IR, trazabilidad con ReqIF, madurez, privacidad (LOPDP), y aprendizaje y costo. En la demo corrigieron a mano un cambio que Gemini metió por su cuenta (regla RE-02).}
+\fila{D4}{Análisis y recomendación}{20}{4}{Dos razones del PVIA: el vocabulario eléctrico del mostrador (automático, vela, taipe, boquilla) y la trazabilidad con el sistema contable externo. Riesgos: alucinación y fuga de datos, mitigados con anonimización y revisión contra las actas.}
+\fila{D5}{Comunicación oral y visual}{25}{3}{No leyeron y respondieron las preguntas del docente, pero duraron 37 minutos, fuera del rango de 10 a 14 minutos. Los otros tres indicadores se cumplieron, por eso queda en 3.}
+\fila{D6}{Fuentes y créditos}{10}{4}{Las capturas tenían pie con herramienta, versión y fecha; hubo declaración de uso de IA y una diapositiva final de referencias en IEEE.}
+\end{registro}
+
+\subsection*{3. Nota calculada}
+Nota sugerida $= \dfrac{10\cdot4 + 20\cdot4 + 15\cdot4 + 20\cdot4 + 25\cdot3 + 10\cdot4}{4}\times\dfrac{10}{100} = \dfrac{375}{4}\times 0{,}1 = 9{,}375 \approx$ \textbf{9,4/10}
+
+\subsection*{4. Retroalimentación al equipo expositor}
+\begin{itemize}
+\item \textbf{Punto fuerte:} mostraron en vivo un error real de Gemini y cómo lo corrigieron con la regla RE-02 antes de pasar el requisito a ReqView.
+\item \textbf{Aspecto a mejorar:} bajar de 37 a 12 minutos (por ejemplo, acortando la creación del proyecto en ReqView) y que Rivera también opere una parte de la demo.
+\end{itemize}
+
+\end{document}
