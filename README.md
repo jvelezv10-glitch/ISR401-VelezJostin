@@ -11,6 +11,7 @@ Estudiante: Vélez Vinces Jostin Gustavo.
 | `TA-IND-01/` | IEEE 29148 y tipos de requisitos (sumativa). Cómo compilarla: [`TA-IND-01/README.md`](TA-IND-01/README.md) | `main.tex` | `main.pdf` |
 | `EV-PRAC-01/` | Evaluación de la Unidad I, caso ALERTARÍO: transcripción fiel de la prueba escrita (sumativa) | `main.tex` | `main.pdf` |
 | `TA-IND-02/` | Priorización de requisitos con MoSCoW, Kano y votación ponderada (sumativa), dominio: laboratorio clínico. Cómo compilarla: [`TA-IND-02/README.md`](TA-IND-02/README.md) | `main.tex` | `main.pdf` |
+| `EV-PRAC-02/` | Evaluación parcial de las unidades I y II, caso del dispensario de San Carlos: transcripción fiel de la prueba escrita (sumativa). Cómo compilarla: [`EV-PRAC-02/README.md`](EV-PRAC-02/README.md) | `main.tex` | `main.pdf` |
 | `EVAL-PARES-EXP1/` | Informe individual de evaluación de pares de la exposición EXP-1 (equipos APS, CMR y GR). Cómo compilarlo: [`EVAL-PARES-EXP1/README.md`](EVAL-PARES-EXP1/README.md) | `main.tex` | `main.pdf` |
 | `sga/` | Hoja de una página para el SGA | `FORM-TL-01-sga.tex` | — |
 

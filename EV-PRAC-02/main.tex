@@ -1,0 +1,529 @@
+% EV-PRAC-02 · Vélez Vinces Jostin Gustavo · Paralelo B
+% Guía-rúbrica y enunciado de la parte P del docente, con la transcripción fiel de la prueba
+% escrita a mano el 9/12/2026 debajo de cada tarea (T1 a T4).
+% Compilar: pdflatex main -> bibtex main -> pdflatex main -> pdflatex main
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper,top=2.6cm,bottom=2.3cm,left=2cm,right=2cm,headheight=34pt]{geometry}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{pdflscape}
+\usepackage{colortbl}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[most]{tcolorbox}
+\usepackage{amsmath}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\usepackage[hypcap=false]{caption}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- Textos en español (sin babel) ----------
+\renewcommand{\tablename}{Tabla}
+\renewcommand{\refname}{Referencias}
+
+% ---------- Paleta institucional ----------
+\definecolor{utegreen}{HTML}{0B7A3B}
+\definecolor{utegreendk}{HTML}{075C2C}
+\definecolor{midblue}{HTML}{1F5C8B}
+\definecolor{gold}{HTML}{D4A017}
+\definecolor{rowgray}{HTML}{EFEFEF}
+\definecolor{boxgray}{HTML}{F4F6F4}
+\definecolor{lightred}{HTML}{FBEAEA}
+\definecolor{lightgold}{HTML}{FBF3DC}
+\definecolor{lightblue}{HTML}{EAF1F7}
+\definecolor{lightgreen}{HTML}{DCEFE3}
+
+% ---------- Columnas ----------
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% ---------- Encabezado y pie ----------
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\footnotesize UTEQ \,$\cdot$\, Ingeniería de Requerimientos (ISR-401) \,$\cdot$\, SPA 2026--2027}
+\setlength{\headwidth}{\textwidth}
+\rhead{\footnotesize EV-PRAC-02 \,$\cdot$\, Paralelo B}
+\lfoot{\footnotesize Prof. Gleiston C. Guerrero-Ulloa, PhD}
+\rfoot{\footnotesize Página \thepage\ de \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.25}
+
+% ---------- Atajos ----------
+\newcommand{\thdr}[1]{\cellcolor{utegreen}\textcolor{white}{\textbf{#1}}}
+\newcommand{\bhdr}[1]{\cellcolor{midblue}\textcolor{white}{\textbf{#1}}}
+\newcommand{\seccion}[1]{\section{\textcolor{utegreendk}{#1}}}
+\newcommand{\subseccion}[1]{\subsection{\textcolor{midblue}{#1}}}
+\renewcommand{\thesection}{\arabic{section}.}
+\renewcommand{\thesubsection}{\arabic{section}.\arabic{subsection}.}
+
+\newtcolorbox{cajaclave}[1][]{colback=boxgray,colframe=utegreen,boxrule=0.8pt,arc=2mm,fonttitle=\bfseries,breakable,#1}
+\newtcolorbox{cajapiso}[1][]{colback=lightred,colframe=red!60!black,boxrule=1pt,arc=2mm,fonttitle=\bfseries,breakable,#1}
+\newtcolorbox{cajaaviso}[1][]{colback=lightgold,colframe=gold!80!black,boxrule=0.8pt,arc=2mm,fonttitle=\bfseries,breakable,#1}
+\newtcolorbox{cajacaso}[1][]{colback=lightblue,colframe=midblue,boxrule=0.8pt,arc=2mm,fonttitle=\bfseries,breakable,#1}
+\newtcolorbox{cajatarea}[1][]{colback=white,colframe=midblue,boxrule=0.7pt,arc=1.5mm,fonttitle=\bfseries,coltitle=white,colbacktitle=midblue,breakable,#1}
+
+\begin{document}
+
+% =====================================================================
+% PORTADA Y DATOS
+% =====================================================================
+\graphicspath{{figuras/}}
+\noindent\includegraphics[height=2.4cm]{logo-uteq.png}\hfill\includegraphics[height=2.4cm]{logo-fcc.png}
+
+\vspace{6pt}
+\begin{center}
+	{\large Facultad de Ciencias de la Computación \,$\cdot$\, Carrera de Software}\\[10pt]
+	{\LARGE\textbf{\textcolor{utegreendk}{GUÍA-RÚBRICA}}}\\[4pt]
+	{\Large\textbf{EV-PRAC-02 --- SUM}}\\[4pt]
+	{\large Evaluación parcial de las unidades I y II --- Paralelo B}
+\end{center}
+\noindent\textcolor{gold}{\rule{\linewidth}{1.5pt}}
+
+\seccion{Datos de la actividad}
+
+\noindent\begin{tabularx}{\linewidth}{|L{0.30\linewidth}|Y|}
+	\hline
+	\thdr{Campo} & \thdr{Detalle}\\
+	\hline
+	Código y nombre en el SGA & EV-PRAC-02 --- SUM --- Evaluación parcial de las unidades I y II\\
+	\hline
+	\rowcolor{rowgray} Asignatura & Ingeniería de Requerimientos (ISR-401), cuarto nivel, paralelos A y B\\
+	\hline
+	Componente & Evaluaciones (EV)\\
+	\hline
+	\rowcolor{rowgray} Modalidad & Individual, presencial\\
+	\hline
+	Carácter & Sumativa (se califica)\\
+	\hline
+	\rowcolor{rowgray} Semana y unidad & Semana 7 del sílabo; unidad 1 y 2\\
+	\hline
+	Resultado de aprendizaje & Aplica los fundamentos teóricos de la IR identificando tipos, propiedades y el proceso de requisitos para analizar su aplicabilidad en proyectos de software reales. Aplica técnicas de elicitación y análisis de requisitos para identificar, clasificar y modelar requisitos.\\
+	\hline
+	\rowcolor{rowgray} Apertura & miércoles 9 de diciembre de 2026, en la sesión de clase (paralelo A 12:30; paralelo B 14:30)\\
+	\hline
+	Cierre & miércoles 9 de diciembre de 2026, 23:59 (digitalización en el repositorio)\\
+	\hline
+	\rowcolor{rowgray} Peso & 1,50 de los 10 puntos del primer corte\\
+	\hline
+	Actividades vinculadas & Parte Q: cuestionario EV-CUES-02 en el SGA (máximo 15 minutos, un intento). Parte P: prueba práctica escrita en clase, 1 h 45 min. Formativas que la preparan: GA-TL-01, GA-PRAC-01, GA-TL-02 y GA-SIM-01 (no condicionan la nota).\\
+	\hline
+\end{tabularx}
+
+\vspace{6pt}
+\noindent\begin{tabularx}{\linewidth}{|L{0.30\linewidth}|Y|}
+	\hline
+	\bhdr{Apellidos y nombres} & Vélez Vinces Jostin Gustavo\\
+	\hline
+	\bhdr{URL del repositorio} & \url{https://github.com/jvelezv10-glitch/ISR401-VelezJostin}\\
+	\hline
+	\bhdr{Paralelo y fecha} & B --- miércoles 9 de diciembre de 2026\\
+	\hline
+\end{tabularx}
+
+\medskip
+\noindent\textit{Esta es la transcripción fiel de la prueba escrita a mano el 9 de diciembre de 2026; las fotografías de las hojas están en la carpeta \texttt{evidencias/} del repositorio.}
+
+% =====================================================================
+\seccion{Propósito}
+% =====================================================================
+
+Comprobar individualmente el dominio de las unidades I y II: tipos y calidad de los requisitos, proceso de requisitos, técnicas de elicitación, análisis, clasificación, priorización y negociación de requisitos aplicados a un caso.
+
+% =====================================================================
+\seccion{Instrucciones}
+% =====================================================================
+
+\begin{enumerate}[leftmargin=18pt,itemsep=2pt]
+	\item Rinda primero, en la computadora del laboratorio, la parte Q: el cuestionario EV-CUES-02 del SGA (preguntas de opción múltiple y de relacionar, máximo 15 minutos, un intento, navegación secuencial). La nota Q se toma directamente del registro del SGA; no necesita captura de pantalla.
+	\item Luego cierre la computadora, guarde el teléfono y reciba el enunciado de la parte P: un conjunto de requisitos de un sistema y la información de sus interesados.
+	\item Resuelva a mano y con documentos cerrados: (T1) clasifique cada requisito (funcional, no funcional con su característica de ISO/IEC 25010, restricción, de dominio, de proceso o no requisito); (T2) aplique MoSCoW con una justificación por requisito; (T3) haga una votación ponderada con los pesos de interesados del enunciado y muestre el cálculo; (T4) identifique al menos dos conflictos entre requisitos o interesados y proponga su resolución argumentada (win-win o negociación).
+	\item Escriba sus apellidos y nombres en cada hoja, numérelas (1 de $n$) y fotografíe cada hoja en presencia del docente antes de entregar los originales.
+	\item El mismo día, suba las fotografías a \texttt{EV-PRAC-02/\allowbreak{}evidencias/} y transcriba en \texttt{EV-PRAC-02/\allowbreak{}main.tex} exactamente lo que escribió, sin agregar, completar ni corregir nada; compile \texttt{main.pdf} y documente la compilación en el \texttt{README.md}.
+\end{enumerate}
+
+% =====================================================================
+\seccion{Entregables y evidencias de autoría}
+% =====================================================================
+
+\begin{enumerate}[leftmargin=18pt,itemsep=2pt]
+	\item Hojas originales de la prueba (quedan con el docente).
+	\item \texttt{EV-PRAC-02/evidencias/hoja-01.jpg}, \texttt{hoja-02.jpg}\ldots{} tomadas antes de entregar las hojas.
+	\item \texttt{EV-PRAC-02/main.tex} y \texttt{main.pdf} con la transcripción fiel; \texttt{README.md} con la compilación.
+	\item En el SGA, un PDF de una sola página con sus datos, la tarea, la fecha límite y la URL del repositorio en una sola línea.
+\end{enumerate}
+
+\textbf{Evidencias de autoría.} Lo calificado son las hojas escritas en clase; la transcripción se compara con las fotografías y los originales. El docente puede pedir que explique cualquier respuesta en la sesión siguiente. Todo informe incluye una sección de declaración de uso de inteligencia artificial (herramienta, versión, para qué se usó y cómo se verificó), y las referencias van en estilo IEEE.
+
+\begin{cajapiso}[title={Criterios de piso: su incumplimiento implica calificación CERO}]
+	\begin{enumerate}[label=\textbf{P\arabic*.},leftmargin=24pt,itemsep=3pt]
+		\item \textbf{PDF de una sola página en el SGA con la URL del repositorio en una sola línea.} En el SGA se sube solo un documento PDF de una página con los datos de identificación (estudiante o integrantes, asignatura, código y nombre de la tarea, fecha límite) que muestre claramente, en una sola línea, la URL del repositorio donde está el trabajo. Si la URL está rota, el repositorio no es accesible o no se cumple esta directriz, la calificación es CERO.
+		\item \textbf{PDF regenerable desde el \LaTeX{} del repositorio.} Si el PDF no se genera correctamente al clonar el repositorio y compilar el archivo \texttt{.tex}, la calificación es CERO. Las instrucciones de compilación (compilador, orden de comandos, archivo principal y dependencias) deben estar en el \texttt{README.md} del repositorio.
+		\item \textbf{Plazo.} Se evalúa el contenido del repositorio hasta la fecha y hora de cierre; el contenido evaluable subido después no se considera. La inasistencia no justificada a la sesión implica CERO.
+		\item \textbf{Integridad.} Plagio verificado, cualquiera de los indicios graves de uso de IA (G1 a G6 del encuadre) o contenido generado por IA y presentado como propio implican CERO, sin perjuicio de las acciones disciplinarias que correspondan. Un solo indicio de uso de IA que no deje lugar a dudas anula la calificación de la tarea individual o, en una actividad grupal, la de los aportes o contribuciones del estudiante en que se detecte. En la transcripción, contenido agregado o corregido que no está en las hojas originales es deshonestidad académica.
+	\end{enumerate}
+	Ninguna actividad formativa condiciona ni penaliza la presentación o la calificación de esta actividad.
+\end{cajapiso}
+
+% =====================================================================
+\seccion{Parte P: prueba práctica escrita (enunciado del paralelo B)}
+% =====================================================================
+
+\noindent\begin{tabularx}{\linewidth}{|L{0.30\linewidth}|Y|}
+	\hline
+	\thdr{Campo} & \thdr{Detalle}\\
+	\hline
+	Estudiante & Vélez Vinces Jostin Gustavo\\
+	\hline
+	\rowcolor{rowgray} Paralelo y fecha & B --- miércoles 9 de diciembre de 2026\\
+	\hline
+	Duración & 1 hora 45 minutos, individual, a mano, con documentos cerrados, sin teléfono ni computadora\\
+	\hline
+	\rowcolor{rowgray} Resultado de aprendizaje & Aplica técnicas de elicitación y análisis de requisitos para identificar, clasificar y modelar requisitos.\\
+	\hline
+\end{tabularx}
+
+\begin{cajaaviso}[title={Antes de empezar}]
+	Escriba sus apellidos y nombres en cada hoja y numérelas (1 de $n$). Responda las tareas en orden y con su número (T1 a T4). Puede usar una calculadora simple. Toda justificación debe apoyarse en los datos de este caso; una justificación que serviría para cualquier sistema no se acepta. Al terminar, fotografíe cada hoja en presencia del docente y entregue los originales.
+\end{cajaaviso}
+
+\begin{cajacaso}[title={Caso: dispensación de medicamentos del dispensario comunitario de salud del recinto San Carlos (Quevedo)}]
+	Caso ficticio con fines académicos. El dispensario comunitario de salud del recinto San Carlos atiende a pacientes de varios recintos rurales del cantón Quevedo. La farmacia del dispensario entrega medicamentos con receta, lleva el inventario en un cuaderno y pide la reposición al nivel zonal una vez al mes. Se construirá un sistema que registre las entregas, controle el inventario y apoye la reposición. Las partes interesadas expresaron en entrevistas los enunciados de la Tabla~\ref{tab:enunciados} y las posiciones de la Tabla~\ref{tab:interesados}.
+\end{cajacaso}
+
+{\small
+\begin{longtable}{|C{0.06\linewidth}|L{0.86\linewidth}|}
+	\caption{Enunciados recogidos durante la elicitación.}\label{tab:enunciados}\\
+	\hline
+	\thdr{ID} & \thdr{Enunciado}\\
+	\hline
+	\endfirsthead
+	\hline
+	\thdr{ID} & \thdr{Enunciado}\\
+	\hline
+	\endhead
+	R01 & La auxiliar de farmacia registra cada entrega de medicamentos leyendo el código de la receta y la cédula del paciente.\\
+	\hline
+	\rowcolor{rowgray} R02 & Los medicamentos psicotrópicos y estupefacientes solo se entregan con receta especial vigente emitida por un médico autorizado, según la normativa sanitaria nacional.\\
+	\hline
+	R03 & El registro de una entrega se completa en menos de 60 segundos en el 95\,\% de los casos, con tres puestos de atención trabajando a la vez.\\
+	\hline
+	\rowcolor{rowgray} R04 & El sistema obtiene los datos de los pacientes afiliados del sistema de afiliación zonal, a través del servicio web que ese sistema ya ofrece.\\
+	\hline
+	R05 & Una auxiliar sin capacitación previa registra su primera entrega en menos de 3 minutos, usando solo la ayuda en pantalla.\\
+	\hline
+	\rowcolor{rowgray} R06 & Los diagnósticos y la medicación de los pacientes se almacenan cifrados y solo los consulta el personal autorizado, conforme a la Ley Orgánica de Protección de Datos Personales.\\
+	\hline
+	R07 & El sistema sigue registrando entregas durante cortes de internet de hasta 8 horas y sincroniza los datos cuando se restablece la conexión.\\
+	\hline
+	\rowcolor{rowgray} R08 & El sistema se desarrolla con el framework web que ya mantiene el área de TI zonal y se instala en su servidor.\\
+	\hline
+	R09 & La primera versión debe estar en producción antes del 31 de marzo de 2027, con un presupuesto máximo de 12\,000 USD.\\
+	\hline
+	\rowcolor{rowgray} R10 & Actualmente el inventario se registra en un cuaderno y se cuadra a mano todos los viernes.\\
+	\hline
+	R11 & La médica responsable obtiene un reporte mensual de consumo por medicamento para solicitar la reposición al nivel zonal.\\
+	\hline
+	\rowcolor{rowgray} R12 & El sistema avisa a la médica cuando la existencia de un medicamento baja del mínimo definido para él.\\
+	\hline
+	R13 & Los pacientes consultan desde una aplicación móvil nativa (Android e iOS) qué medicamentos hay disponibles antes de viajar al dispensario.\\
+	\hline
+\end{longtable}
+}
+
+{\small
+\begin{longtable}{|L{0.25\linewidth}|C{0.07\linewidth}|L{0.59\linewidth}|}
+	\caption{Partes interesadas, peso de su voto y posición expresada.}\label{tab:interesados}\\
+	\hline
+	\thdr{Parte interesada} & \thdr{Peso} & \thdr{Posición expresada en la entrevista}\\
+	\hline
+	\endfirsthead
+	\hline
+	\thdr{Parte interesada} & \thdr{Peso} & \thdr{Posición expresada en la entrevista}\\
+	\hline
+	\endhead
+	Médica responsable del dispensario (M) & 0,4 & «Muchos pacientes viajan dos horas desde recintos lejanos y regresan sin su medicamento; quiero la aplicación móvil (R13) en esta versión. Sin el reporte mensual (R11) no puedo pedir la reposición a tiempo. Aquí atendemos unos 40 pacientes al día.»\\
+	\hline
+	\rowcolor{rowgray} Auxiliar de farmacia (A) & 0,3 & «Los lunes de feria atiendo hasta 120 pacientes; si registrar me toma más de un minuto, la fila llega a la calle (R03). Revisar la receta especial y la cédula en cada entrega me retrasa (R02). La luz y el internet se van casi todas las semanas (R07).»\\
+	\hline
+	Coordinador zonal de calidad (C) & 0,2 & «R02 y R06 no se negocian: son normativa. Además, cada entrega debe quedar registrada con el nombre de quien la hizo.»\\
+	\hline
+	\rowcolor{rowgray} Jefe de TI zonal (T) & 0,1 & «Solo puedo mantener aplicaciones web en nuestro servidor (R08). Una aplicación nativa para dos plataformas no cabe en el plazo ni en el presupuesto (R09). La sincronización sin conexión (R07) es lo de mayor riesgo técnico.»\\
+	\hline
+\end{longtable}
+}
+
+\begin{center}
+{\small
+\begin{tabular}{|C{1.4cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|C{1.6cm}|}
+	\hline
+	\thdr{ID} & \thdr{M (0,4)} & \thdr{A (0,3)} & \thdr{C (0,2)} & \thdr{T (0,1)}\\
+	\hline
+	R01 & 5 & 5 & 4 & 4\\ \hline
+	\rowcolor{rowgray} R02 & 4 & 2 & 5 & 3\\ \hline
+	R03 & 3 & 5 & 2 & 3\\ \hline
+	\rowcolor{rowgray} R05 & 2 & 5 & 2 & 3\\ \hline
+	R06 & 3 & 2 & 5 & 4\\ \hline
+	\rowcolor{rowgray} R07 & 4 & 5 & 3 & 2\\ \hline
+	R11 & 5 & 2 & 4 & 2\\ \hline
+	\rowcolor{rowgray} R12 & 4 & 4 & 3 & 3\\ \hline
+	R13 & 5 & 1 & 1 & 1\\ \hline
+\end{tabular}
+}
+\captionof{table}{Votos de valor (1 = poco valor; 5 = valor máximo) que cada parte interesada dio en el taller de priorización.}\label{tab:votos}
+\end{center}
+
+% =====================================================================
+\seccion{Tareas y respuestas}
+% =====================================================================
+
+\begin{cajatarea}[title={T1. Clasificación (tiempo sugerido: 25 minutos)}]
+	Clasifique cada uno de los 13 enunciados de la Tabla~\ref{tab:enunciados} como funcional, no funcional (indique la característica de ISO/IEC 25010:2023 \citep{iso25010_2023} y, si puede, la subcaracterística), restricción, requisito de dominio, requisito de proceso o no requisito. Justifique cada clasificación en una línea.
+\end{cajatarea}
+
+\subseccion{Respuesta de T1 (transcripción de la hoja 1)}
+
+T1. Clasificación
+
+\begin{itemize}[leftmargin=18pt,itemsep=1pt]
+	\item R01: Funcional. Es algo que el sistema hace: registrar la entrega con el código de la receta y la cédula.
+	\item R02: Requisito de dominio. Viene de la normativa sanitaria nacional, no de lo que pide un usuario.
+	\item R03: No funcional, eficiencia de desempeño (comportamiento temporal). Fija un tiempo máximo de respuesta con tres puestos trabajando a la vez.
+	\item R04: Restricción de interfaz, relacionada con compatibilidad (interoperabilidad). Obliga a usar el servicio web de afiliación que ya existe.
+	\item R05: No funcional, capacidad de interacción (capacidad de aprendizaje). Mide qué tan rápido aprende a usarlo alguien nuevo.
+	\item R06: No funcional, seguridad (confidencialidad). Además es de dominio porque lo exige la LOPDP.
+	\item R07: No funcional, fiabilidad (tolerancia a fallos). El sistema debe seguir funcionando sin internet.
+	\item R08: Restricción de diseño e implementación. Impone la tecnología y el servidor.
+	\item R09: Requisito de proceso. Habla del plazo y del presupuesto del proyecto, no del producto.
+	\item R10: No es requisito. Solo describe cómo se trabaja ahora.
+	\item R11: Funcional. El sistema genera un reporte mensual.
+	\item R12: Funcional. El sistema manda una alerta cuando hay poco stock.
+	\item R13: Funcional (consultar disponibilidad). Trae metida una restricción de plataforma: app nativa.
+\end{itemize}
+
+\begin{cajatarea}[title={T2. MoSCoW (tiempo sugerido: 25 minutos)}]
+	Aplique MoSCoW a los enunciados que, según su T1, son requisitos del producto que se pueden priorizar. Para los que no prioriza, explique en una línea por qué. Justifique cada categoría con datos del caso (posiciones, normativa, plazo, presupuesto o dependencias entre requisitos), use las cuatro categorías y respete la capacidad: no más del 60\,\% de los requisitos priorizados puede ser Must.
+\end{cajatarea}
+
+\subseccion{Respuesta de T2 (transcripción de la hoja 2)}
+
+T2. MoSCoW
+
+\begin{itemize}[leftmargin=18pt,itemsep=1pt]
+	\item Must
+	\begin{itemize}[itemsep=1pt]
+		\item R01: Es la función central. Sin ella R11 y R12 no tienen datos.
+		\item R02: Es normativa. C dice que no se negocia.
+		\item R06: Es ley (LOPDP). C dice que no se negocia.
+		\item R07: A dice que la luz y el internet se van casi todas las semanas. Si no hay modo sin conexión, no se registran entregas.
+		\item R11: M lo necesita para pedir la reposición a tiempo, que es uno de los objetivos del sistema.
+	\end{itemize}
+	\item Should
+	\begin{itemize}[itemsep=1pt]
+		\item R03: Es importante en días de feria con 120 pacientes, pero el sistema sigue sirviendo si a veces se pasa del tiempo.
+		\item R12: Ayuda a la médica, pero depende de R01 y ella ya cubre la reposición con R11.
+	\end{itemize}
+	\item Could
+	\begin{itemize}[itemsep=1pt]
+		\item R05: Está bien tenerlo, pero se puede reemplazar con una capacitación corta.
+	\end{itemize}
+	\item Won't
+	\begin{itemize}[itemsep=1pt]
+		\item R13: Una app nativa para dos plataformas no entra en el plazo ni en los 12\,000 USD (R09). Además va contra R08 (solo web). A y C le dieron 1.
+	\end{itemize}
+\end{itemize}
+
+No se priorizan:
+
+\begin{itemize}[leftmargin=18pt,itemsep=1pt]
+	\item R04 y R08: Son restricciones. Se cumplen sí o sí.
+	\item R09: Es del proceso, no del producto. Pone el límite para todo lo demás.
+	\item R10: No es requisito.
+\end{itemize}
+
+\begin{cajatarea}[title={T3. Votación ponderada (tiempo sugerido: 25 minutos)}]
+	Con los pesos de la Tabla~\ref{tab:interesados} y los votos de la Tabla~\ref{tab:votos}, calcule el puntaje de cada requisito con $P = 0{,}4\,M + 0{,}3\,A + 0{,}2\,C + 0{,}1\,T$, mostrando la operación completa. Ordene los requisitos de mayor a menor puntaje y explique al menos dos diferencias entre ese orden y su tabla MoSCoW.
+\end{cajatarea}
+
+\subseccion{Respuesta de T3 (transcripción de la hoja 3)}
+
+T3. Votación ponderada
+
+Fórmula: P = 0,4M + 0,3A + 0,2C + 0,1T
+
+\begin{itemize}[leftmargin=18pt,itemsep=1pt]
+	\item R01: 0,4(5) + 0,3(5) + 0,2(4) + 0,1(4) = 2,0 + 1,5 + 0,8 + 0,4 = 4,7
+	\item R02: 0,4(4) + 0,3(2) + 0,2(5) + 0,1(3) = 1,6 + 0,6 + 1,0 + 0,3 = 3,5
+	\item R03: 0,4(3) + 0,3(5) + 0,2(2) + 0,1(3) = 1,2 + 1,5 + 0,4 + 0,3 = 3,4
+	\item R05: 0,4(2) + 0,3(5) + 0,2(2) + 0,1(3) = 0,8 + 1,5 + 0,4 + 0,3 = 3,0
+	\item R06: 0,4(3) + 0,3(2) + 0,2(5) + 0,1(4) = 1,2 + 0,6 + 1,0 + 0,4 = 3,2
+	\item R07: 0,4(4) + 0,3(5) + 0,2(3) + 0,1(2) = 1,6 + 1,5 + 0,6 + 0,2 = 3,9
+	\item R11: 0,4(5) + 0,3(2) + 0,2(4) + 0,1(2) = 2,0 + 0,6 + 0,8 + 0,2 = 3,6
+	\item R12: 0,4(4) + 0,3(4) + 0,2(3) + 0,1(3) = 1,6 + 1,2 + 0,6 + 0,3 = 3,7
+	\item R13: 0,4(5) + 0,3(1) + 0,2(1) + 0,1(1) = 2,0 + 0,3 + 0,2 + 0,1 = 2,6
+\end{itemize}
+
+Orden de mayor a menor: R01 (4,7) > R07 (3,9) > R12 (3,7) > R11 (3,6) > R02 (3,5) > R03 (3,4) > R06 (3,2) > R05 (3,0) > R13 (2,6)
+
+Diferencias con la tabla MoSCoW:
+
+\begin{enumerate}[leftmargin=18pt,itemsep=1pt]
+	\item R02 y R06 quedan en 5.\textsuperscript{o} y 7.\textsuperscript{o} lugar, pero en MoSCoW son Must. Lo que manda ahí es la normativa, no los votos. Que a la auxiliar le parezcan poco valiosos no los vuelve opcionales.
+	\item R12 queda 3.\textsuperscript{o}, por encima de R11 y de R02, pero en MoSCoW es Should. Tiene buen puntaje porque nadie le dio nota baja, pero depende de R01 y no es indispensable para la primera versión.
+	\item R03 (3,4) sale por encima de R06 (3,2), y aun así R06 es Must y R03 es Should.
+\end{enumerate}
+
+\begin{cajatarea}[title={T4. Conflictos y negociación (tiempo sugerido: 25 minutos)}]
+	Identifique al menos dos conflictos del caso. Para cada uno indique los requisitos involucrados, las partes interesadas, la posición de cada una, el tipo de conflicto (de datos, de intereses, de valores, estructural o de relación) y una resolución argumentada: si es win-win, diga qué cede y qué gana cada parte; si usa otra estrategia (aclaración, priorización, compromiso o escalada), diga por qué es la adecuada. Indique cómo cambia su tabla MoSCoW con el acuerdo.
+\end{cajatarea}
+
+\subseccion{Respuesta de T4 (transcripción de las hojas 3 y 4)}
+
+T4. Conflictos y negociación
+
+Conflicto 1: R13 vs R08 y R09
+
+\begin{itemize}[leftmargin=18pt,itemsep=1pt]
+	\item Partes: M quiere la app móvil para que los pacientes no viajen dos horas en vano. T dice que solo puede mantener aplicaciones web y que una app nativa no entra en el plazo ni en el presupuesto.
+	\item Tipo: estructural. Lo causan límites de recursos, tecnología y tiempo, no que no se lleven bien.
+	\item Resolución (win-win): en vez de la app nativa, hacer una página web responsive y de solo lectura, en el mismo framework y servidor de TI, que muestre qué medicamentos hay.
+	\begin{itemize}[itemsep=1pt]
+		\item M cede la app nativa y gana que los pacientes consulten desde el celular antes de viajar.
+		\item T cede un poco de trabajo extra y gana no tener que mantener dos plataformas nuevas, sin salirse del plazo ni del presupuesto.
+	\end{itemize}
+	\item Cambio en MoSCoW: R13 (app nativa) sigue en Won't. Se agrega R13', consulta web de disponibilidad, como Could.
+\end{itemize}
+
+Conflicto 2: R02 vs R03
+
+\begin{itemize}[leftmargin=18pt,itemsep=1pt]
+	\item Partes: A dice que revisar la receta especial y la cédula la retrasa, y que si se pasa de un minuto la fila llega a la calle. C dice que R02 no se negocia porque es normativa.
+	\item Tipo: de intereses. A quiere rapidez y C quiere cumplir la norma.
+	\item Resolución (win-win): R02 no se toca porque es ley. Lo que se negocia es cómo se cumple: que el sistema valide solo la receta especial al leer el código (R01) y la cédula con el servicio de afiliación (R04), para que A no lo revise a mano. Además, los 60 segundos de R03 aplicarían a recetas normales, y las de psicotrópicos tendrían un poco más de margen.
+	\begin{itemize}[itemsep=1pt]
+		\item A cede tiempo solo en esos casos y gana no revisar a mano.
+		\item C gana el cumplimiento garantizado por el sistema.
+	\end{itemize}
+	\item Cambio en MoSCoW: R02 sigue en Must. R03 sigue en Should, pero redactado para excluir las recetas especiales. Se agrega la validación automática de la receta especial dentro de R01, que es Must.
+\end{itemize}
+
+\begin{cajaaviso}[title={}]
+	Reserve los últimos 5 minutos para revisar que cada tarea tenga su número y que sus hojas estén numeradas.
+\end{cajaaviso}
+
+% =====================================================================
+\seccion{Rúbrica por dimensiones}
+% =====================================================================
+
+Cada dimensión se califica con un nivel de 0 a 4 según los descriptores de la Tabla~\ref{tab:descriptores}; el nivel asignado es el del aspecto de calidad peor cumplido entre los que aplican. La Tabla~\ref{tab:dimensiones} dice qué se observa en esta actividad.
+
+{\small
+\begin{longtable}{|L{0.27\linewidth}|C{0.08\linewidth}|L{0.56\linewidth}|}
+	\caption{Dimensiones, pesos e indicadores de esta actividad.}\label{tab:dimensiones}\\
+	\hline
+	\thdr{Dimensión} & \thdr{Peso} & \thdr{Qué se observa en esta actividad}\\
+	\hline
+	\endfirsthead
+	\hline
+	\thdr{Dimensión} & \thdr{Peso} & \thdr{Qué se observa en esta actividad}\\
+	\hline
+	\endhead
+	D1 Cumplimiento y completitud & 10\,\% & Responde las cuatro tareas, en orden y con su número.\\
+	\hline
+	\rowcolor{rowgray} D2 Fundamentación conceptual & 30\,\% & Usa con precisión los conceptos de tipo de requisito, características de ISO/IEC 25010, MoSCoW, votación ponderada y negociación.\\
+	\hline
+	D3 Desarrollo técnico y evidencia & 30\,\% & Clasificación correcta, MoSCoW justificado y votación ponderada calculada sin errores.\\
+	\hline
+	\rowcolor{rowgray} D4 Análisis crítico y calidad de los requisitos & 20\,\% & Conflictos bien identificados y resoluciones argumentadas con los datos del caso.\\
+	\hline
+	D5 Comunicación (documento o exposición) & 10\,\% & Hojas legibles y numeradas; transcripción fiel y compilable.\\
+	\hline
+	\rowcolor{rowgray} D6 Referencias, ética e integridad & 0\,\% & (No aplica en evaluaciones; la integridad se controla con el criterio P4.)\\
+	\hline
+	\multicolumn{1}{|r|}{\cellcolor{lightgold}\textbf{Total}} & \cellcolor{lightgold}\textbf{100\,\%} & \cellcolor{lightgold}\\
+	\hline
+\end{longtable}
+}
+
+\begin{landscape}
+	{\footnotesize\renewcommand{\arraystretch}{1.12}
+		\begin{longtable}{|L{3.0cm}|L{4.6cm}|L{3.6cm}|L{3.6cm}|L{3.6cm}|L{3.2cm}|}
+			\caption{Descriptores de nivel (rúbrica general del encuadre).}\label{tab:descriptores}\\
+			\hline
+			\thdr{Dimensión} & \thdr{4 Excelente} & \thdr{3 Bueno} & \thdr{2 Aceptable} & \thdr{1 Insuficiente} & \thdr{0 Ausente}\\
+			\hline
+			\endfirsthead
+			\hline
+			\thdr{Dimensión} & \thdr{4 Excelente} & \thdr{3 Bueno} & \thdr{2 Aceptable} & \thdr{1 Insuficiente} & \thdr{0 Ausente}\\
+			\hline
+			\endhead
+			\textbf{D1 Cumplimiento y completitud} & Entrega todos los productos pedidos, completos, con la estructura exigida y en el repositorio. & Falta un elemento menor o uno está incompleto sin afectar el conjunto. & Faltan varios elementos o hay productos incompletos que limitan la evaluación. & Entrega una parte mínima de lo pedido. & No entrega o lo entregado no corresponde a la actividad.\\
+			\hline
+			\textbf{D2 Fundamentación conceptual} & Define y aplica con precisión los conceptos de la unidad, los relaciona y los sustenta en la bibliografía y las normas. & Conceptos correctos con alguna imprecisión menor. & Conceptos repetidos de la fuente sin aplicarlos, o con errores que no invalidan el trabajo. & Errores conceptuales graves o confusión entre conceptos clave. & No hay fundamentación o es ajena al tema.\\
+			\hline
+			\textbf{D3 Desarrollo técnico y evidencia} & Artefactos completos y correctos; cada afirmación está respaldada por evidencia verificable en el repositorio. & Artefactos correctos con fallos menores; casi todo tiene evidencia. & Artefactos parciales o evidencia incompleta. & Artefactos incorrectos o evidencia que no permite verificar casi nada. & No hay artefactos ni evidencia verificable.\\
+			\hline
+			\textbf{D4 Análisis crítico y calidad de los requisitos} & Requisitos claros, verificables, consistentes y trazables; interpreta, compara alternativas y concluye con sustento. & Análisis correcto con alguna conclusión sin sustento suficiente. & Describe sin interpretar, o los requisitos tienen ambigüedades que afectan su verificación. & Conclusiones o requisitos genéricos que no se derivan de lo realizado. & No hay análisis ni conclusiones.\\
+			\hline
+			\textbf{D5 Comunicación (documento o exposición)} & Documento \LaTeX{} limpio (sin desbordes ni referencias sin resolver) y redacción clara; en exposición, dominio del tema, tiempo respetado y respuestas precisas. & Defectos menores de formato, redacción o fluidez. & Varios defectos que dificultan la lectura o la comprensión. & Documento desordenado o exposición leída sin dominio del tema. & No hay documento legible o no expone.\\
+			\hline
+		\end{longtable}
+	}
+\end{landscape}
+
+\subseccion{Cálculo de la nota}
+
+\begin{gather*}
+	P = \frac{\sum_{i} w_i \times n_i}{4} \times \frac{10}{100}, \qquad \text{Nota previa} = 0{,}40\,Q + 0{,}60\,P,\\
+	\text{Nota final} = \max(0,\ \text{Nota previa} - \text{Penalizaciones}).
+\end{gather*}
+$Q$ es la nota del cuestionario del SGA (sobre 10), tomada del registro del sistema. $P$ es la nota de la prueba escrita. En la retroalimentación se informan $Q$, $P$, la nota previa y la nota final.
+
+\subseccion{Penalizaciones que no anulan la nota}
+
+\noindent\begin{tabularx}{\linewidth}{|Y|C{0.22\linewidth}|}
+	\hline
+	\thdr{Situación detectada} & \thdr{Efecto (sobre 10)}\\
+	\hline
+	Dos indicios complementarios de uso de IA o de autoría no propia, I1 a I7 del encuadre (nivel B) & $-1{,}5$\\
+	\hline
+	\rowcolor{rowgray} Tres o más indicios complementarios (nivel C) & $-3{,}0$\\
+	\hline
+\end{tabularx}
+
+% =====================================================================
+\seccion{Referentes}
+% =====================================================================
+
+ISO/IEC/IEEE 29148:2018 \citep{iso29148_2018}; ISO/IEC 25010:2023 \citep{iso25010_2023}; SWEBOK v4.0 \citep{swebok_v4_2024}, capítulo de requisitos del software; K. Pohl \citep{pohl_2025}. Use en el trabajo solo referencias que haya consultado y cuyos datos coincidan con la obra real.
+
+% =====================================================================
+\seccion{Declaración de uso de inteligencia artificial}
+% =====================================================================
+
+La prueba se resolvió a mano en clase, sin computadora, sin teléfono y sin inteligencia artificial. La transcripción de las cuatro hojas la escribió el estudiante a partir de sus hojas.
+
+\begin{itemize}[leftmargin=18pt,itemsep=2pt]
+	\item \textbf{Herramienta y versión:} Claude (Anthropic), modelo Claude Opus 5.5, usado desde Claude Code.
+	\item \textbf{Para qué se usó:} comparar la transcripción con las fotografías de las hojas (señaló dos frases que no estaban en la hoja 2, y el estudiante las quitó); pasar a \LaTeX{} el texto de la guía-rúbrica y del enunciado, y la transcripción del estudiante sin cambiar ninguna respuesta; compilar el documento y revisar que no tenga desbordes.
+	\item \textbf{Cómo se verificó:} el estudiante comparó el PDF compilado con las fotografías de \texttt{evidencias/}, línea por línea.
+\end{itemize}
+
+\bibliographystyle{IEEEtranN}
+\bibliography{referencias}
+
+\end{document}
